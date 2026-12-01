@@ -1,0 +1,26 @@
+appId: dev.leonardomerlo.transcriptor
+productName: Dita
+directories:
+  output: dist
+  buildResources: build
+# uiohook-napi ships N-API prebuilds that work in Electron as they are, so nothing needs compiling.
+npmRebuild: false
+files:
+  - out/**/*
+  - resources/**/*
+  - package.json
+# The window and tray icons are read from disk at runtime, so they stay outside the asar archive.
+asarUnpack:
+  - resources/**
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Dita

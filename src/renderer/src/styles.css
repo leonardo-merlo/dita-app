@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #0c0c0c;
+  --color-sidebar: #111111;
+  --color-surface: #171717;
+  --color-surface-raised: #212121;
+  --color-border: #262626;
+  --color-border-strong: #333333;
+  --color-foreground: #f4f4f3;
+  --color-muted: #8e8e8c;
+  --color-accent: #f26b1d;
+  --color-accent-hover: #ff7d33;
+  --color-on-accent: #ffffff;
+  --color-danger: #f05252;
+  --color-success: #2fbf71;
+  --color-overlay: #0c0c0c;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Tailwind utilities read the tokens through var(), so redefining them here switches the whole app. */
+:root[data-theme='light'] {
+  --color-background: #f5f4f2;
+  --color-sidebar: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #efeeeb;
+  --color-border: #e4e2de;
+  --color-border-strong: #d3d0cb;
+  --color-foreground: #151515;
+  --color-muted: #6b6a67;
+  --color-accent: #e35f12;
+  --color-accent-hover: #f26b1d;
+  --color-danger: #d63b3b;
+  --color-success: #1f9d5a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}

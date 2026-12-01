@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:"
+    />
+    <title>Dita</title>
+  </head>
+  <body class="bg-background">
+    <div id="root">
+      <div
+        data-testid="app-loading"
+        style="display: flex; height: 100vh; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: 14px; color: #8e8e8c"
+      >
+        Loading Dita…
+      </div>
+    </div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
