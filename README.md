@@ -2,6 +2,13 @@
 
 Local voice dictation for Windows: press a trigger, speak, and get clean text pasted into any app. The interface comes in Portuguese and English, with a dark (default) and a light theme.
 
+## Build your own app from this
+
+1. Copy this repository to your GitHub account and open it in [Claude Code](https://claude.com/claude-code).
+2. Write: "Quero criar meu app a partir deste projeto" (or the same in your language).
+
+Claude reads [CLAUDE.md](CLAUDE.md) and guides you step by step: requirements, installation, tests, the new app's identity and the first run. You need Windows 10 or 11 (64-bit), Node.js 22.12 or newer, Git and a free Groq API key.
+
 ## Stack
 
 Electron 45 · electron-vite · React 19 · TypeScript 7 · Tailwind 4 · SQLite (built-in `node:sqlite`) · uiohook-napi · groq-sdk (Whisper large-v3-turbo + text cleanup) · whisper.cpp (offline fallback, pinned release b5454, SHA-256 verified) · Vitest · msw · Playwright
