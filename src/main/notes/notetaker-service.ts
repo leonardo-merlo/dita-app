@@ -134,6 +134,7 @@ export class NotetakerService {
     this.deps.onNotesChanged()
     try {
       const { systemAudio } = await this.deps.capture.start()
+      pipeline.setSystemAudio(systemAudio)
       this.setState({ ...this.current, status: 'recording', runningSince: this.deps.now().getTime(), systemAudio: systemAudio ? 'on' : 'unavailable' })
     } catch (error) {
       this.deps.log(error)

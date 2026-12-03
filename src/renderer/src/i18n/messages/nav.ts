@@ -16,7 +16,14 @@ const en = {
   theme: 'Theme',
   darkTheme: 'Dark',
   lightTheme: 'Light',
-  language: 'Language'
+  language: 'Language',
+  portuguese: 'Português',
+  english: 'English',
+  updateAvailable: 'New update available',
+  updateVersion: (version: string) => `Version ${version}`,
+  updateNow: 'Update',
+  updateDownloading: 'Downloading…',
+  updateInstalling: 'Installing…'
 }
 
 export const nav: Translations<typeof en> = {
@@ -37,6 +44,13 @@ export const nav: Translations<typeof en> = {
     theme: 'Tema',
     darkTheme: 'Escuro',
     lightTheme: 'Claro',
-    language: 'Idioma'
+    language: 'Idioma',
+    portuguese: 'Português',
+    english: 'English',
+    updateAvailable: 'Nova atualização disponível',
+    updateVersion: (version) => `Versão ${version}`,
+    updateNow: 'Atualizar',
+    updateDownloading: 'Baixando…',
+    updateInstalling: 'Instalando…'
   }
 }

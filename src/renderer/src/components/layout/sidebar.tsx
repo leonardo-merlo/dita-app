@@ -5,6 +5,8 @@ import { readCollapsedGroups, toggleGroup, writeCollapsedGroups, type NavGroup }
 import { cn } from '@renderer/lib/cn'
 import { DitaLogo } from './dita-logo'
 import { NavIcons } from './icons'
+import { BrazilFlag, UnitedStatesFlag } from './language-flags'
+import { UpdatePill } from './update-pill'
 
 export type Screen = 'dictation' | 'notetaker' | 'dictionary' | 'snippets' | 'transforms' | 'insights' | 'coach' | 'practice' | 'settings'
 
@@ -15,9 +17,9 @@ const NAV_GROUPS: Array<{ key: NavGroup; screens: NavScreen[] }> = [
   { key: 'growthGroup', screens: ['insights', 'coach', 'practice'] }
 ]
 
-const LANGUAGE_CHOICES: Array<{ value: Exclude<InterfaceLanguage, 'auto'>; label: string }> = [
-  { value: 'pt', label: 'PT' },
-  { value: 'en', label: 'EN' }
+const LANGUAGE_CHOICES: Array<{ value: Exclude<InterfaceLanguage, 'auto'>; label: 'portuguese' | 'english'; flag: JSX.Element }> = [
+  { value: 'pt', label: 'portuguese', flag: <BrazilFlag /> },
+  { value: 'en', label: 'english', flag: <UnitedStatesFlag /> }
 ]
 
 interface SidebarProps {
@@ -151,6 +153,7 @@ export function Sidebar({ current, onNavigate }: SidebarProps): JSX.Element {
         })}
       </nav>
       <div className="mt-auto flex flex-col gap-3 pt-4">
+        <UpdatePill />
         <div className="flex gap-2 px-1">
           <Segmented label={t.nav.theme}>
             <SegmentButton testId="theme-dark" label={t.nav.darkTheme} active={theme === 'dark'} onClick={() => setTheme('dark')}>
@@ -165,11 +168,11 @@ export function Sidebar({ current, onNavigate }: SidebarProps): JSX.Element {
               <SegmentButton
                 key={choice.value}
                 testId={`language-${choice.value}`}
-                label={choice.label}
+                label={t.nav[choice.label]}
                 active={language === choice.value}
                 onClick={() => setInterfaceLanguage(choice.value)}
               >
-                {choice.label}
+                {choice.flag}
               </SegmentButton>
             ))}
           </Segmented>

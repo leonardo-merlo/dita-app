@@ -1,6 +1,6 @@
 {
   "name": "transcriptor",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "author": "Leonardo Merlo",
   "private": true,
   "description": "Local voice dictation for Windows: speak, get clean text pasted anywhere.",

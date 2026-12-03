@@ -13,8 +13,6 @@ const en = {
   playAudio: 'Play audio',
   copyText: 'Copy text',
   deleteDictation: 'Delete dictation',
-  updateAvailable: (version: string) => `Dita ${version} is available.`,
-  updateNow: 'Update now',
   wisprRunning: 'Wispr Flow is open and may compete for the same triggers. Quit it if the middle mouse button or the pill misbehave.'
 }
 
@@ -33,8 +31,6 @@ export const dictation: Translations<typeof en> = {
     playAudio: 'Ouvir áudio',
     copyText: 'Copiar texto',
     deleteDictation: 'Excluir ditado',
-    updateAvailable: (version) => `O Dita ${version} está disponível.`,
-    updateNow: 'Atualizar agora',
     wisprRunning: 'O Wispr Flow está aberto e pode disputar os mesmos atalhos. Feche-o se o botão do meio do mouse ou a pílula falharem.'
   }
 }

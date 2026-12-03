@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState, type JSX } from 'react'
 import type { DictationRecord } from '@shared/types'
 import { ErrorBanner } from '@renderer/components/layout/error-banner'
 import { Card, EmptyState, SectionLabel } from '@renderer/components/ui/card'
-import { Button } from '@renderer/components/ui/button'
 import { Input } from '@renderer/components/ui/input'
 import { stopAudio } from '@renderer/lib/audio-player'
 import { groupByDay } from '@renderer/lib/group-by-day'
@@ -20,7 +19,6 @@ export function DictationScreen(): JSX.Element {
   const [debouncedQuery, setDebouncedQuery] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [wisprRunning, setWisprRunning] = useState(false)
-  const [newVersion, setNewVersion] = useState<string | null>(null)
   const { language } = usePreferences()
   const t = useT()
   const requestCounter = useRef(0)
@@ -70,19 +68,6 @@ export function DictationScreen(): JSX.Element {
     return () => window.removeEventListener('focus', check)
   }, [])
 
-  useEffect(() => {
-    const load = (): void => {
-      window.transcriptor.release
-        .status()
-        .then((status) => {
-          if (mounted.current) setNewVersion(status.state === 'available' ? status.latestVersion : null)
-        })
-        .catch(() => undefined)
-    }
-    load()
-    return window.transcriptor.release.onChanged(load)
-  }, [])
-
   const retry = async (id: number): Promise<void> => {
     setError(null)
     try {
@@ -113,14 +98,6 @@ export function DictationScreen(): JSX.Element {
         />
       </PageHeader>
       <StylePicker />
-      {newVersion && (
-        <div data-testid="update-available" className="flex items-center justify-between gap-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm text-foreground">
-          <span>{t.dictation.updateAvailable(newVersion)}</span>
-          <Button data-testid="update-available-install" onClick={() => void window.transcriptor.release.install()}>
-            {t.dictation.updateNow}
-          </Button>
-        </div>
-      )}
       {wisprRunning && (
         <p data-testid="wispr-running" className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm text-foreground">
           {t.dictation.wisprRunning}

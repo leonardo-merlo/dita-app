@@ -96,3 +96,58 @@ describe('failing a chunk', () => {
     expect([segments.map((segment) => segment.text), errors.length]).toEqual([['still here'], 1])
   })
 })
+
+describe('dropping invented text', () => {
+  it('drops a chunk transcribed as a phrase Whisper invents on silence', async () => {
+    const { pipeline, segments } = createPipeline(async () => ({ text: 'E aí', engine: 'groq' }))
+    pipeline.push(chunk('others', 0))
+    await pipeline.drain()
+    expect(segments).toEqual([])
+  })
+})
+
+describe('dropping the microphone echo', () => {
+  function echoPipeline(texts: string[]) {
+    let call = 0
+    const created = createPipeline(async () => ({ text: texts[call++] ?? '', engine: 'groq' }))
+    created.pipeline.setSystemAudio(true)
+    return created
+  }
+
+  it('drops a microphone segment that repeats the system sound', async () => {
+    const { pipeline, segments } = echoPipeline(['precisa mandar a pauta antes da reunião', 'precisa mandar a pauta antes da reunião', 'próximo assunto'])
+    pipeline.push(chunk('others', 0))
+    pipeline.push(chunk('me', 0))
+    pipeline.push(chunk('others', 3_000))
+    await pipeline.drain()
+    expect(segments.map((segment) => segment.speaker)).toEqual(['others', 'others'])
+  })
+
+  it('holds a microphone segment until the system sound after it is transcribed', async () => {
+    const { pipeline, segments } = echoPipeline(['vamos fechar o pedido', 'combinado então'])
+    pipeline.push(chunk('me', 0))
+    pipeline.push(chunk('others', 3_000))
+    await pipeline.drain()
+    expect(segments.map((segment) => segment.text)).toEqual(['vamos fechar o pedido', 'combinado então'])
+  })
+
+  it('hands out held segments when the recording stops', async () => {
+    const { pipeline, segments } = echoPipeline(['vamos fechar o pedido'])
+    pipeline.push(chunk('me', 0))
+    await pipeline.drain()
+    expect(segments.map((segment) => segment.text)).toEqual(['vamos fechar o pedido'])
+  })
+})
+
+describe('not holding forever', () => {
+  it('hands out a microphone segment when the system sound stops arriving', async () => {
+    let call = 0
+    const texts = ['primeira fala', 'segunda fala']
+    const { pipeline, segments } = createPipeline(async () => ({ text: texts[call++] ?? '', engine: 'groq' }))
+    pipeline.setSystemAudio(true)
+    pipeline.push(chunk('me', 0))
+    pipeline.push(chunk('me', 25_000))
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(segments.map((segment) => segment.text)).toEqual(['primeira fala'])
+  })
+})

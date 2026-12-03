@@ -68,11 +68,11 @@ test.describe('published releases', () => {
     await expect(window.getByText(/You have the latest version/)).toBeVisible()
   })
 
-  test('shows the new version on the Dictation screen', async () => {
+  test('shows the new version in the sidebar on every screen', async () => {
     const window = await launch({ TRANSCRIPTOR_FAKE_RELEASE: '9.9.9' })
     await window.getByTestId('nav-settings').click()
     await window.getByTestId('release-check').click()
-    await window.getByTestId('nav-dictation').click()
+    await window.getByTestId('nav-notetaker').click()
     await expect(window.getByTestId('update-available')).toContainText('9.9.9')
   })
 })
