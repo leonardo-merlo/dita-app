@@ -36,8 +36,15 @@ Quero instalar no meu Windows o Dita, um app de ditado por voz. Faça a instala�
    - Outra forma: segurar Ctrl + Windows enquanto fala e soltar no fim.
    - Uma barrinha laranja aparece embaixo da tela enquanto grava.
 
-4. No final, me explique em poucas linhas:
-   - As atualizações chegam sozinhas: quando houver versão nova, aparece um aviso no Dita com o botão "Atualizar agora". Também dá para procurar em Configurações → Atualizações.
+4. Treinar uma fala na Prática (me guie):
+   - No menu à esquerda do Dita, no grupo "Evolução", abrir "Prática". Ali eu respondo perguntas em voz alta e recebo uma nota com o que melhorar.
+   - Em "Conjuntos", clicar em "Novo conjunto". Dar um nome, escolher o tipo (só existem entrevista e pitch de vendas: escolher o mais próximo do que vou treinar), escrever no "Contexto" a ocasião e o público, e em "Instruções extras para o avaliador" o que eu quero que ele observe (por exemplo: "É um discurso; avalie clareza, ritmo e se a abertura prende a atenção").
+   - Se eu tiver o texto ou o roteiro da fala, em "Documentos" clicar em "Novo documento", colar o texto (ou carregar um arquivo .txt ou .md) e marcar o conjunto que ele alimenta.
+   - Dentro do conjunto, adicionar perguntas que cubram as partes da fala (por exemplo "Faça a abertura") e definir o "Tempo-alvo".
+   - Para responder: abrir a pergunta, clicar em "Responder", apertar o atalho de ditado e falar. O Dita mostra a nota, os pontos fortes, as correções e como melhorar. Dá para repetir quantas vezes eu quiser e acompanhar a evolução da nota.
+
+5. No final, me explique em poucas linhas:
+   - As atualizações chegam sozinhas: quando houver versão nova, aparece "Nova atualização disponível" na barra lateral do Dita, com o botão "Atualizar". Também dá para procurar em Configurações → Atualizações.
    - Para o Dita abrir junto com o Windows, ligar em Configurações → "Abrir junto com o Windows".
    - O Dita começa vazio: o dicionário (palavras que ele deve escrever certo, como nomes), os atalhos de texto e o estilo são meus para montar em Configurações e nas telas do app. Meus dados ficam só no meu computador.
 
@@ -48,4 +55,4 @@ Regras: não instale mais nada além do Dita, não mude outras configurações d
 
 1. Abra https://github.com/leonardo-merlo/dita-releases/releases/latest e baixe o arquivo `Dita.Setup.<versão>.exe`.
 2. Abra o arquivo. Se o Windows avisar, clique em "Mais informações" e depois em "Executar assim mesmo".
-3. Siga os passos 2 e 3 do texto acima: criar a chave do Groq e fazer o primeiro teste.
+3. Siga os passos 2, 3 e 4 do texto acima: criar a chave do Groq, fazer o primeiro teste e, se quiser, treinar uma fala na Prática.
